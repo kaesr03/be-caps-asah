@@ -1,0 +1,4 @@
+.env
+node_modules
+/src/models/model/*.pkl
+py-env
