@@ -5,15 +5,10 @@ class DashboardService {
   async getDashboardSummary() {
     try {
       const query = `
-      SELECT DISTINCT ON (m.id)
-    m.id,
-    mr.status
-FROM machines m
-JOIN sensor_data sd
-    ON m.id = sd.machine_id
-JOIN maintenance_recommendations mr
-    ON mr.sensor_data_id = sd.id
-ORDER BY m.id, sd.date_time DESC;
+      SELECT DISTINCT on (sd.machine_id) mr.status
+      FROM sensor_data sd
+      JOIN maintenance_recommendations mr ON sd.id = mr.sensor_data_id
+      ORDER BY sd.machine_id, sd.date_time desc
       `;
       const result = await pool.query(query);
       const totalMachines = result.rows.length;
