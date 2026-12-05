@@ -1,6 +1,8 @@
 import express from 'express';
 import swaggerUi from 'swagger-ui-express';
 import fs from 'fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import cors from 'cors';
 import 'dotenv/config';
@@ -9,11 +11,15 @@ import AppError from './utils/AppError.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import Routes from './routes/index.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || 'localhost';
 const swaggerDocument = JSON.parse(
-  fs.readFileSync('./src/swagger.json', 'utf-8')
+  fs.readFileSync(path.join(__dirname, 'swagger.json'), 'utf8')
 );
 
 app.use(express.json({limit: '500mb'}));
